@@ -25,7 +25,10 @@ async function detect(page,payload,dir,save){
   await title.waitFor({state:'visible',timeout:20000});
   const promo=page.getByRole('dialog').filter({hasText:'注册就送千字兑换码'});
   const close=promo.getByText('×',{exact:true});
-  if(await close.count()===1 && await close.isVisible())await close.click({timeout:3000});
+  if(await close.count()===1 && await close.isVisible()){
+    await close.click({timeout:3000});
+    await promo.waitFor({state:'hidden',timeout:4000});
+  }
   await check();
   if(scoreOf(await page.locator('body').innerText())!==null)throw Error('页面已有结果，无法对应文件');
   const [chooser]=await Promise.all([page.waitForEvent('filechooser',{timeout:16000}),button('点击或拖拽上传').click({timeout:14000})]);

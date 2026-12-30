@@ -9,6 +9,7 @@
 ~~~sh
 python -m pip install -r requirements.txt
 python scripts/selftest.py
+python scripts/test_review_series.py
 ~~~
 
 自检临时生成一份虚构的 DOCX，验证段落定位、版本比较、文档审计。系统有 Node.js 时也测试网页文本解析和免费订单校验。自检不打开浏览器，不传输文件。看到 PASS 即为离线检查通过。若宿主不能启动 Python，只能手动阅读和编辑，不能声称已验证脚本。

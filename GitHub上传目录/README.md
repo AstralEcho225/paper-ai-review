@@ -4,15 +4,19 @@
 
 ## 安装
 
-把仓库链接和这句话一起发给支持 Skills 的 Agent。
+把下面这句话发给支持 Skills 的 Agent。
 
-> 请安装这个仓库中的 skills/paper-ai-review，按 INSTALL.md 配置依赖并运行离线自检。告诉我如何调用，不要上传论文。
+> 请从 https://github.com/AstralEcho225/paper-ai-review 安装 paper-ai-review，递归查找对应的 SKILL.md，安装它所在的整个目录，按 INSTALL.md 配置依赖并运行离线自检。告诉我如何调用，不要上传论文。
 
 如果你拿到的是单独的技能压缩包，请把 ZIP 和下面这句话一起发给 Agent。
 
 > 请安装附件中的 paper-ai-review 技能，按 INSTALL.md 配置依赖并运行离线自检。告诉我如何调用，不要上传论文。
 
 手动安装时只复制 [skills/paper-ai-review](skills/paper-ai-review) 这个完整目录，确保目录内第一层有 SKILL.md。详细步骤、依赖和自检命令见 [INSTALL.md](skills/paper-ai-review/INSTALL.md)。如果宿主不支持 Skills，可让具备本地文件和 Python 工具的 Agent 按说明执行。
+
+## 多稿复核
+
+支持离线比较两份或更多同一论文的千笔全文报告。逐稿列出检测值、显著字符数、计分总字符、与上一稿及原稿的差值。参考文献长度改变时，按段落上下文列出可供人工复核的候选。用法见 [多稿核验](skills/paper-ai-review/references/multi-run.md)。
 
 ## 试用
 
