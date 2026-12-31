@@ -4,13 +4,14 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 from compare_runs import load, summary
+from ai_target import threshold
 
 
 def timeline(runs, limit=None):
     if len(runs)<2:
         raise ValueError('至少需要两份已核验的稿件')
-    if limit is not None and not 0 < limit <= 100:
-        raise ValueError('目标应大于 0 且不超过 100')
+    if limit is not None:
+        threshold(limit, strict=True)
     for field in ('docHash','reportSha256'):
         if len({r[field] for r in runs})!=len(runs):
             raise ValueError('文稿或报告重复，请检查配对')
@@ -25,7 +26,7 @@ def timeline(runs, limit=None):
         diff=score-Decimal(str(runs[0]['score']))
         delta=flag='—'
         if i:
-            pair=summary(runs[i-1],r,limit if limit is not None else 100)
+            pair=summary(runs[i-1],r,limit)
             delta=f"{pair['deltaPP']:+.2f}"
             flag=f"{pair['deltaFlagged']:+d}"
             for warning in pair['warnings']:

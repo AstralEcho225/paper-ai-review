@@ -9,6 +9,7 @@ from difflib import SequenceMatcher
 from decimal import Decimal
 from docx import Document
 from audit import read_doc, report
+from ai_target import threshold
 
 
 def load(doc, folder):
@@ -63,8 +64,8 @@ def align(a,b):
 
 
 def summary(a,b,limit):
-    if limit is not None and not 0<limit<=100:
-        raise ValueError('目标须大于 0 且不超过 100')
+    if limit is not None:
+        threshold(limit, strict=True)
     if a['paragraphs'] and b['paragraphs']:
         head1=next(iter(a['paragraphs'].values()))
         head2=next(iter(b['paragraphs'].values()))

@@ -1,8 +1,21 @@
 # 多稿核验
 
-## 离线使用
+## 同稿最高 AI 率
 
-在技能根目录运行，按时间顺序传入两组或更多组 DOCX 与报告目录。每个目录都要有对应的 run.json 和 report.pdf。将示例中的文件名和阈值换成本次任务所用值。省略 --below 时只报告变化。
+先按本次已确定的范围核对各份报告。下例假设三家都在范围内，使用者选择 ≤5%。只比较一次送检使用的同一份匿名副本，以下命令完全离线。
+
+~~~sh
+python scripts/ai_target.py paper.docx --at-most 5 --expected qianbi paperpass speedai-zhiwang --reports qb/run.json pp/run.json speedai-result.json
+~~~
+
+- `--expected` 填原定范围。千笔用 qianbi，PaperPass 用 paperpass，SpeedAI 模拟知网、维普及 Turnitin 分别用 speedai-zhiwang、speedai-weipu、speedai-turnitin。缺报告仍保留对应项。仅测一项时也可使用。
+- `--reports` 传已核验的千笔、PaperPass 记录和 [SpeedAI 离线导入](speedai.md) 的输出 JSON。SpeedAI 准备阶段的 run.json 不含实测值。脚本读取全文百分数并比对文件哈希，无法鉴定报告真伪。仅有截图或 PDF 时核对原件、模式和对应稿件，按同样规则手工判断，不伪造记录。
+- `--at-most 5` 包含 5.00%。用户明确要求严格低于 10% 时改用 `--below 10`。最严格支持 ≤5%。用原始显示精度比较，不先四舍五入。同一平台多次独立有效的实测也取最高值。同一报告出现互相矛盾的数字时，先排除冲突并保留缺项。
+- 已测超标时直接报未达标。缺测且暂未发现超标时标为待核验。报告不匹配、字段错误或状态异常时先核实，不能用旧稿补数。单平台历史趋势只用于分析，不替代多平台最高值结论。
+
+## 千笔历史趋势
+
+在技能根目录运行，按时间顺序传入两组或更多组 DOCX 与报告目录。每个目录都要有对应的 run.json 和 report.pdf。将示例中的文件名和阈值换成本次任务所用值。多平台验收或目标含等号时省略 --below，只报告变化。
 
 ~~~sh
 python scripts/review_series.py --pair a.docx run-a --pair b.docx run-b --pair c.docx run-c --below 15
