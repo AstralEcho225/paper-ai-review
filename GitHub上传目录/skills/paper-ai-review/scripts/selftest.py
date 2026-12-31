@@ -39,6 +39,27 @@ def main():
         result = subprocess.check_output([sys.executable, str(here/"audit.py"), str(b), "--base",str(a)],env={**os.environ,"PYTHONIOENCODING":"utf-8"})
         diff = json.loads(result)
         check(diff["baseSha256"]==meta["sha256"] and diff["paragraphChanges"], "diff")
+        if shutil.which("node"):
+            test = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const s = require('./speedai.cjs');
+const [doc,dir] = process.argv.slice(1);
+const rec = s.prepare(doc,dir);
+assert.throws(()=>s.prepare(doc,dir));
+const report = {id:'r_sample',file_name:rec.name,platform:'zhiwang',status:'completed',
+                free:true,cost:0,ai_rate:0.37};
+const read = patch => s.readReport(dir,{...report,...patch});
+assert.equal(read({}).percent,37);
+assert.equal(read({ai_rate:0}).percent,0);
+for(const patch of [{cost:1},{free:false},{free:undefined},{platform:'weipu'},
+                    {file_name:'other.docx'},{status:'processing'},{ai_rate:null},{ai_rate:37}])
+  assert.throws(()=>read(patch));
+fs.appendFileSync(require('node:path').join(dir,rec.name),'changed');
+assert.throws(()=>read({}));
+"""
+            subprocess.run(["node","-e",test,str(a),str(Path(work)/"round")],cwd=here,check=True)
+            print("PASS: SpeedAI local preparation and synthetic report checks")
     print("PASS: DOCX audit, paragraph matching, two-version comparison")
     if not shutil.which("node"):
         print("SKIP: Node.js optional checks")
@@ -63,4 +84,3 @@ console.log('PASS: local parsers and order checks');
 
 if __name__=="__main__":
     main()
-

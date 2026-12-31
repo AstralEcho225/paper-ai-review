@@ -1,4 +1,4 @@
 interface:
   display_name: "中文论文查重、降重与 AI 率复测"
-  short_description: "对照千笔两轮报告复核标记段落，保留公式和引文，支持 PaperPass 查重与降重"
+  short_description: "复核千笔与 SpeedAI 文件检测报告，支持 PaperPass 查重、降重和保版修订"
   default_prompt: "使用 $paper-ai-review 核对已有论文和报告，区分查重与 AI 标记，按证据修订，保留公式、数据与引文，说明实测变化和未验证部分。"

@@ -16,6 +16,7 @@ python scripts/test_review_series.py
 
 ## 可选在线检测
 
+[SpeedAI 文件检测](references/speedai.md) 可以直接通过官网操作。准备副本和导入已有报告 JSON 只需 Node.js 20+。可选命令 `node scripts/speedai.cjs --check-site` 通过 Playwright 读取公开页面，不登录、不选文件、不提交。
 只有确实需要自动访问平台时才准备 Node.js 20+、Playwright 和 Chromium。以下命令需要联网，在安装后的本目录运行，遵循本机缓存和安装位置要求。
 
 ~~~sh
